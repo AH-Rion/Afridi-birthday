@@ -1,104 +1,641 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b13">
-  <title>For Afridi ♡</title>
-  <style>
-    :root { color-scheme: dark; --bg:#090b13; --panel:#111522; --muted:#a6adbd; --accent:#c6a7ff; }
-    * { box-sizing:border-box }
-    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% 0%,#24203b 0%,var(--bg) 55%); color:#f7f5fc; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
-    button,input { font:inherit }
-    .screen { min-height:100vh; display:grid; place-items:center; padding:24px; }
-    .gate { width:min(100%,420px); text-align:center; padding:38px 28px; border:1px solid #ffffff19; border-radius:26px; background:#101321c9; box-shadow:0 24px 80px #0008; backdrop-filter:blur(14px); }
-    .symbol { width:54px;height:54px;margin:0 auto 22px;display:grid;place-items:center;border:1px solid #c6a7ff66;border-radius:18px;color:var(--accent);font-size:25px; }
-    .eyebrow { color:var(--muted);font-size:11px;letter-spacing:.24em;text-transform:uppercase }
-    h1 { margin:12px 0 8px;font-size:clamp(27px,7vw,38px);letter-spacing:-.04em }
-    .prompt { margin:0 0 24px;color:#c6c4d0;font-size:14px }
-    .field { width:100%;padding:15px 16px;border:1px solid #ffffff25;border-radius:13px;background:#090c16;color:#fff;outline:none;text-align:center;transition:.2s }
-    .field:focus { border-color:var(--accent);box-shadow:0 0 0 3px #c6a7ff1c }
-    .enter { width:100%;margin-top:12px;padding:14px;border:0;border-radius:13px;background:linear-gradient(110deg,#b99af5,#e3c6ff);color:#171020;font-weight:750;letter-spacing:.08em;cursor:pointer;transition:transform .2s,filter .2s }
-    .enter:hover { transform:translateY(-2px);filter:brightness(1.08) }
-    .error { min-height:20px;margin:12px 0 0;color:#ff9eae;font-size:12px }
-    .hidden { display:none !important }
-    .gallery-wrap { width:min(1100px,100%);margin:auto;padding:48px 22px 60px;text-align:center;animation:appear .8s ease both }
-    .heart { color:var(--accent);font-size:24px }
-    .gallery-wrap h2 { margin:10px 0 8px;font-size:clamp(38px,8vw,68px);letter-spacing:-.055em }
-    .gallery-wrap h2 span { color:var(--accent) }
-    .sub { color:var(--muted);font-size:13px;margin:0 0 32px }
-    .grid { display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:stretch }
-    .photo { margin:0;grid-column:span 2;overflow:hidden;border-radius:18px;border:1px solid #ffffff1c;background:#101321;cursor:zoom-in;min-height:220px; }
-    .photo:nth-child(1),.photo:nth-child(2) { grid-column:span 3 }
-    .photo img { display:block;width:100%;height:100%;max-height:460px;object-fit:contain;background:#080a10;transition:transform .45s }
-    .photo:hover img { transform:scale(1.025) }
-    .end { margin-top:34px;color:#c6c4d0;font-size:13px;letter-spacing:.04em }
-    .lightbox { position:fixed;inset:0;z-index:5;background:#000e;display:grid;place-items:center;padding:18px;cursor:zoom-out }
-    .lightbox img { max-width:min(100%,1100px);max-height:92vh;object-fit:contain;border-radius:12px }
-    @keyframes appear { from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none} }
-    @media(max-width:650px){.grid{grid-template-columns:1fr 1fr;gap:10px}.photo,.photo:nth-child(1),.photo:nth-child(2){grid-column:span 1;min-height:170px}.photo:last-child{grid-column:1/-1}.gallery-wrap{padding-top:34px}.photo img{max-height:360px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-  </style>
-</head>
-<body>
-  <main>
-    <section class="screen" id="entry">
-      <form class="gate" id="entryForm">
-        <div class="symbol">♡</div>
-        <div class="eyebrow">A little entrance check</div>
-        <h1>Before you enter…</h1>
-        <p class="prompt">Who is your best friend?</p>
-        <input class="field" id="answer" type="text" placeholder="Your answer" autocomplete="off" autocapitalize="none" required>
-        <button class="enter" type="submit">ENTER</button>
-        <p class="error" id="error" aria-live="polite"></p>
-      </form>
-    </section>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080812">
+<title>For Afridi ♡</title>
 
-    <section class="hidden" id="memories">
-      <div class="gallery-wrap">
-        <div class="heart">♡</div>
-        <div class="eyebrow">A little something for you</div>
-        <h2>Happy Birthday, <span>AFRIDI</span></h2>
-        <p class="sub">Some memories, just for us.</p>
-        <div class="grid">
-          <figure class="photo"><img src="assets/memory-01.webp" alt="A memory together" loading="eager"></figure>
-          <figure class="photo"><img src="assets/memory-02.webp" alt="A memory together" loading="lazy"></figure>
-          <figure class="photo"><img src="assets/memory-03.webp" alt="A memory together" loading="lazy"></figure>
-          <figure class="photo"><img src="assets/memory-04.webp" alt="A memory together" loading="lazy"></figure>
-          <figure class="photo"><img src="assets/memory-05.webp" alt="A memory together" loading="lazy"></figure>
-        </div>
-        <p class="end">Made with ♡</p>
-      </div>
-    </section>
-  </main>
-  <div class="lightbox hidden" id="lightbox" role="button" tabindex="0" aria-label="Close photo">
-    <img id="lightboxImage" alt="Expanded memory">
-  </div>
-  <script>
-    const form = document.getElementById('entryForm');
-    const answer = document.getElementById('answer');
-    const error = document.getElementById('error');
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (answer.value.trim().toLowerCase() === 'rion') {
-        document.getElementById('entry').classList.add('hidden');
-        document.getElementById('memories').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        error.textContent = 'Not quite. Try again ♡';
-        answer.focus();
-      }
-    });
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImage = document.getElementById('lightboxImage');
-    document.querySelectorAll('.photo img').forEach(img => img.addEventListener('click', () => {
-      lightboxImage.src = img.src;
-      lightbox.classList.remove('hidden');
-    }));
-    function closeLightbox(){ lightbox.classList.add('hidden'); lightboxImage.removeAttribute('src'); }
-    lightbox.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') closeLightbox(); });
-    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
-  </script>
+<style>
+:root {
+  color-scheme: dark;
+  --purple: #c7a5ff;
+  --pink: #ffb8d2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 12% 8%, #55377a55, transparent 42%),
+    radial-gradient(ellipse at 90% 85%, #7b315340, transparent 40%),
+    linear-gradient(145deg, #090914, #11101e 55%, #090812);
+  color: #f8f5ff;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  width: 40vw;
+  height: 40vw;
+  min-width: 260px;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: .2;
+  animation: float 15s ease-in-out infinite alternate;
+}
+
+.one {
+  background: #9165ff;
+  left: -15%;
+  top: 8%;
+}
+
+.two {
+  background: #ff6fae;
+  right: -18%;
+  bottom: -8%;
+  animation-delay: -7s;
+}
+
+@keyframes float {
+  to { transform: translate(9vw,-5vh) scale(1.18); }
+}
+
+.screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.gate {
+  position: relative;
+  width: min(100%,440px);
+  padding: 42px 30px 34px;
+  text-align: center;
+  border: 1px solid #ffffff20;
+  border-radius: 30px;
+  background: linear-gradient(145deg,#ffffff12,#ffffff05);
+  box-shadow: 0 30px 100px #0008;
+  backdrop-filter: blur(22px);
+  overflow: hidden;
+}
+
+.gate:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(120deg,transparent 20%,#ffffff18 45%,transparent 65%);
+  transform: translateX(-120%);
+  animation: shine 5s ease-in-out infinite;
+}
+
+@keyframes shine {
+  55%,100% { transform: translateX(120%); }
+}
+
+.lock {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d4b9ff66;
+  border-radius: 22px;
+  background: #c7a5ff13;
+  color: var(--purple);
+  font-size: 29px;
+  animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-7px); }
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: #c5bad8;
+}
+
+h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(30px,8vw,43px);
+}
+
+.prompt {
+  margin-bottom: 26px;
+  color: #c6c0d2;
+  font-size: 14px;
+}
+
+.field {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #ffffff2c;
+  border-radius: 14px;
+  background: #090914a8;
+  color: white;
+  text-align: center;
+  outline: none;
+}
+
+.field:focus {
+  border-color: var(--purple);
+}
+
+.enter {
+  width: 100%;
+  margin-top: 13px;
+  padding: 15px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(105deg,#c5a2ff,#f4b8da);
+  color: #1a1025;
+  font-weight: 800;
+  letter-spacing: .16em;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.enter:hover {
+  transform: translateY(-3px);
+}
+
+.error {
+  min-height: 18px;
+  margin-top: 12px;
+  color: #ffabc0;
+  font-size: 12px;
+}
+
+.hidden { display: none !important; }
+
+/* BIRTHDAY SECTION */
+
+#memories {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 18px 28px;
+}
+
+.experience {
+  width: min(1050px,100%);
+  text-align: center;
+  animation: rise .9s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+.kicker {
+  color: #d2c3ed;
+  font-size: 10px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 12px 0 5px;
+  font-size: clamp(37px,8vw,76px);
+  letter-spacing: -.065em;
+}
+
+.headline span {
+  background: linear-gradient(100deg,#e4d4ff,#ffb9d6,#d9c1ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin-bottom: 25px;
+  color: #aaa4ba;
+  font-size: 13px;
+}
+
+/* PHOTO SLIDESHOW */
+.stage {
+  position: relative;
+  width: min(760px,100%);
+  height: min(58vh,570px);
+  min-height: 330px;
+  margin: 0 auto;
+  border: 1px solid #ffffff24;
+  border-radius: 25px;
+  padding: 9px;
+  background: linear-gradient(140deg,#ffffff1b,#ffffff04);
+  box-shadow: 0 25px 90px #0009;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 9px;
+  border-radius: 18px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(8%) scale(.95) rotateY(-8deg);
+  filter: blur(8px);
+  transition:
+    opacity .85s ease,
+    transform 1s cubic-bezier(.2,.75,.2,1),
+    filter .85s ease;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0) scale(1) rotateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.slide.exit {
+  opacity: 0;
+  transform: translateX(-8%) scale(.95) rotateY(8deg);
+  filter: blur(8px);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #080810;
+  cursor: zoom-in;
+}
+
+.count {
+  position: absolute;
+  z-index: 3;
+  right: 23px;
+  bottom: 20px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff35;
+  border-radius: 99px;
+  background: #09091499;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+/* CONTROLS */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px auto 0;
+}
+
+.nav {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: #ffffff0b;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.nav:hover {
+  background: #c7a5ff25;
+  transform: scale(1.07);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: #777084;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.dot.active {
+  width: 25px;
+  background: linear-gradient(90deg,var(--purple),var(--pink));
+}
+
+.play {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  background: #ffffff0a;
+  color: white;
+  cursor: pointer;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #a9a1b8;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.footer span { color: var(--pink); }
+
+/* FULLSCREEN PHOTO */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #03030bef;
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 95vw;
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+@media(max-width:600px) {
+  .gate { padding: 36px 23px 28px; }
+  .stage { height: 54vh; min-height: 300px; }
+  .controls { gap: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+</div>
+
+<!-- ENTRY SCREEN -->
+
+<main>
+<section class="screen" id="entry">
+
+<form class="gate" id="entryForm">
+
+<div class="lock">♡</div>
+
+<div class="eyebrow">A little entrance check</div>
+
+<h1>Before you enter…</h1>
+
+<p class="prompt">Who is your best friend?</p>
+
+<input
+  class="field"
+  id="answer"
+  type="text"
+  placeholder="Your answer"
+  autocomplete="off"
+  required
+>
+
+<button class="enter" type="submit">
+  UNLOCK THE MEMORIES
+</button>
+
+<p class="error" id="error"></p>
+
+</form>
+</section>
+
+<!-- BIRTHDAY SCREEN -->
+
+<section id="memories" class="hidden">
+
+<div class="experience">
+
+<div class="kicker">A little something for you</div>
+
+<h2 class="headline">
+  Happy Birthday, <span>AFRIDI</span>
+</h2>
+
+<p class="subtitle">
+  A few moments worth keeping.
+</p>
+
+<div class="stage">
+
+<div class="slide active">
+  <img src="assets/memory-01.webp" alt="Memory 1">
+</div>
+
+<div class="slide">
+  <img src="assets/memory-02.webp" alt="Memory 2">
+</div>
+
+<div class="slide">
+  <img src="assets/memory-03.webp" alt="Memory 3">
+</div>
+
+<div class="slide">
+  <img src="assets/memory-04.webp" alt="Memory 4">
+</div>
+
+<div class="slide">
+  <img src="assets/memory-05.webp" alt="Memory 5">
+</div>
+
+<div class="count" id="count">01 / 05</div>
+
+</div>
+
+<div class="controls">
+
+<button class="nav" id="prev">‹</button>
+<div class="dots">
+  <button class="dot active"></button>
+  <button class="dot"></button>
+  <button class="dot"></button>
+  <button class="dot"></button>
+  <button class="dot"></button>
+</div>
+
+<button class="nav" id="next">›</button>
+
+<button class="play" id="toggle">Ⅱ</button>
+
+</div>
+
+<p class="footer">Made with <span>♡</span> for Afridi</p>
+
+</div>
+</section>
+</main>
+
+<div class="lightbox hidden" id="lightbox">
+  <img id="lightboxImage" alt="Expanded memory">
+</div>
+
+<script>
+
+const form = document.getElementById('entryForm');
+const answer = document.getElementById('answer');
+const error = document.getElementById('error');
+
+const entry = document.getElementById('entry');
+const memories = document.getElementById('memories');
+
+const slides = [...document.querySelectorAll('.slide')];
+const dots = [...document.querySelectorAll('.dot')];
+
+const count = document.getElementById('count');
+const toggle = document.getElementById('toggle');
+
+let current = 0;
+let timer = null;
+let playing = true;
+
+// PHOTO TRANSITION
+
+function show(index) {
+
+  const next = (index + slides.length) % slides.length;
+  const old = current;
+
+  slides[old].classList.remove('active');
+  slides[old].classList.add('exit');
+
+  current = next;
+
+  slides[current].classList.remove('exit');
+
+  void slides[current].offsetWidth;
+
+  slides[current].classList.add('active');
+
+  setTimeout(() => {
+    slides[old].classList.remove('exit');
+  }, 950);
+
+  dots.forEach((dot,i) => {
+    dot.classList.toggle('active',i === current);
+  });
+
+  count.textContent =
+    String(current+1).padStart(2,'0') +
+    ' / ' +
+    String(slides.length).padStart(2,'0');
+}
+
+// SLIDESHOW
+
+function stop() {
+  if (timer) clearInterval(timer);
+
+  timer = null;
+  playing = false;
+
+  toggle.textContent = '▶';
+}
+
+function start() {
+  stop();
+
+  timer = setInterval(() => {
+    show(current+1);
+  },4200);
+
+  playing = true;
+  toggle.textContent = 'Ⅱ';
+}
+
+// PASSWORD CHECK
+
+form.addEventListener('submit',e => {
+
+  e.preventDefault();
+
+  if (answer.value.trim().toLowerCase() === 'rion') {
+
+    entry.classList.add('hidden');
+    memories.classList.remove('hidden');
+
+    scrollTo({top:0,behavior:'smooth'});
+
+    start();
+
+  } else {
+
+    error.textContent = 'Not quite. Try again ♡';
+    answer.focus();
+
+  }
+
+});
+
+// NAVIGATION
+
+document.getElementById('prev').onclick = () => {
+  show(current-1);
+  if (playing) start();
+};
+
+document.getElementById('next').onclick = () => {
+  show(current+1);
+  if (playing) start();
+};
+
+dots.forEach((dot,i) => {
+  dot.onclick = () => {
+    show(i);
+    if (playing) start();
+  };
+});
+
+toggle.onclick = () => {
+  playing ? stop() : start();
+};
+
+// PHOTO LIGHTBOX
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+
+document.querySelectorAll('.slide img').forEach(img => {
+
+  img.onclick = () => {
+
+    stop();
+
+    lightboxImage.src = img.src;
+    lightbox.classList.remove('hidden');
+
+  };
+
+});
+
+lightbox.onclick = () => {
+  lightbox.classList.add('hidden');
+  lightboxImage.removeAttribute('src');
+};
+
+</script>
+
 </body>
 </html>
